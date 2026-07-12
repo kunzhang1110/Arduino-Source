@@ -1,0 +1,274 @@
+﻿{
+    "20-GlobalSettings": {
+        "ALL_STATS": true,
+        "AUDIO_PIPELINE": {
+            "AUTO_RESET_SECONDS": 5,
+            "DEVICE_VOLUME_SCALE": 1.0,
+            "FILE_VOLUME_SCALE": 0.31622776601683794,
+            "SHOW_ALL_DEVICES": false
+        },
+        "CHECK_FOR_UPDATES": {
+            "PRIVATE_BETA0": true,
+            "PUBLIC_BETA0": true,
+            "RELEASE0": true,
+            "SKIP_VERSION": ""
+        },
+        "COMMAND_LINE_TESTS": {
+            "FOLDER": "",
+            "IGNORE_LIST": [],
+            "RUN": false,
+            "TEST_LIST": []
+        },
+        "COMMAND_QUEUE_LIMIT": 64,
+        "DEBUG": {
+            "BOX_SYSTEM_CELL_COL": -1,
+            "BOX_SYSTEM_CELL_ROW": -1,
+            "COLOR_CHECK": false,
+            "GENERATE_TEST_GOLDEN_FILES": false,
+            "IMAGE_DICTIONARY_MATCHING": false,
+            "IMAGE_TEMPLATE_MATCHING": false
+        },
+        "DEVELOPER_TOKEN": "",
+        "DEVICE_LOGGING_FLAG": 0,
+        "DISCORD": {
+            "integration": {
+                "Enabled": false,
+                "allow_buttons_from_users": false,
+                "channels": [],
+                "command_prefix": "^",
+                "command_type": "slash",
+                "game_status": "",
+                "hello_message": "",
+                "register_slash_button": null,
+                "run_on_start": false,
+                "token": ""
+            },
+            "message": {
+                "instance_name": "",
+                "user_id": ""
+            },
+            "webhooks": {
+                "Enabled": true,
+                "sends_per_second": 2,
+                "urls": []
+            }
+        },
+        "DOWNLOAD_ERROR": null,
+        "ENABLE_LIFETIME_SANITIZER0": true,
+        "KEYBOARD_CONTROLS_LAYOUT": "qwerty",
+        "LOG_EVERYTHING": false,
+        "LOG_WINDOW_SIZE": {
+            "HEIGHT": 1200,
+            "WIDTH": 600,
+            "X_POS": 0,
+            "Y_POS": 0
+        },
+        "LOG_WINDOW_STARTUP": false,
+        "NAUGHTY_MODE": false,
+        "OPEN_BASE_FOLDER_BUTTON": null,
+        "PERFORMANCE": {
+            "COMPUTE_PRIORITY": "below-normal",
+            "CORE_AFFINITY": {
+                "Cores": "0-15",
+                "Enabled": false
+            },
+            "INFERENCE_PIVOT_PRIORITY": "above-normal",
+            "NORMAL_THREAD_POOL": {
+                "HARDWARE_THREADS": 16,
+                "MAX_THREADS": 16,
+                "PRIORITY": "below-normal"
+            },
+            "PRECISE_WAKE_MARGIN": "2000 us",
+            "PROCESSOR_LEVEL": {
+                "Level": "haswell-avx2",
+                "ProcessorString": "13th Gen Intel(R) Core(TM) i5-13500H"
+            },
+            "REALTIME_THREAD_POOL": {
+                "HARDWARE_THREADS": 16,
+                "MAX_THREADS": 8,
+                "PRIORITY": "above-normal"
+            },
+            "REALTIME_THREAD_PRIORITY": "high"
+        },
+        "RESOURCE_DOWNLOAD_TABLE": [
+            {
+                "slug": "PokemonSV/AreaZero"
+            },
+            {
+                "slug": "PaddleOCR"
+            }
+        ],
+        "RICH_PRESENCE": true,
+        "SAVE_DEBUG_IMAGES": true,
+        "SAVE_DEBUG_VIDEOS_ON_SWITCH": false,
+        "SLEEP_SUPPRESS": {
+            "IDLE": "none",
+            "PROGRAM_RUNNING": "no-sleep"
+        },
+        "STATS_FILE": "UserSettings/PA-Stats.txt",
+        "STREAM_HISTORY": {
+            "Enabled": true,
+            "HISTORY_SECONDS": 30,
+            "JPEG_QUALITY": 80,
+            "RESOLUTION": "720p",
+            "VIDEO_FPS": "fps-10"
+        },
+        "TEMP_FOLDER": "TempFiles/",
+        "THEME": "default",
+        "USE_GPU_FOR_ML_INFERENCE": true,
+        "USE_PADDLE_OCR": false,
+        "VIDEO_PIPELINE": {
+            "AUTO_RESET_SECONDS": 5,
+            "VIDEO_BACKEND": "qt6.5-QGraphicsScene"
+        },
+        "WINDOW_SIZE": {
+            "HEIGHT": 998,
+            "WIDTH": 1278,
+            "X_POS": 246,
+            "Y_POS": 69
+        }
+    },
+    "99-Panels": {
+        "FireEmblem:AutoFarm": {
+            "CALIBRATION_MODE": false,
+            "GO_HOME_WHEN_DONE": false,
+            "MAX_BATTLES": 0,
+            "NOTIFICATIONS": {
+                "Enabled": true,
+                "m_table": [
+                    {
+                        "Enabled": true,
+                        "Ping": false,
+                        "RateLimitSeconds": 3600,
+                        "Tags": "Notifs",
+                        "slug": "Status Update"
+                    },
+                    {
+                        "Enabled": true,
+                        "Ping": true,
+                        "RateLimitSeconds": 0,
+                        "Screenshot0": "jpg",
+                        "Tags": "Notifs",
+                        "slug": "Program Finished"
+                    }
+                ]
+            },
+            "PLUS_DURATION": "15 s",
+            "SwitchSetup": {
+                "Audio": {
+                    "AudioVisualization": "FREQ_BARS",
+                    "InputDevice": "",
+                    "InputFile": "",
+                    "InputFormat": "(none)",
+                    "OutputDevice": "",
+                    "Volume": 1.0
+                },
+                "ConsoleType": "unknown",
+                "Controller": {
+                    "Interface": "Serial: PABotBase2",
+                    "Serial: PABotBase2": ""
+                },
+                "Overlay": {
+                    "Boxes": true,
+                    "Images": false,
+                    "Log": false,
+                    "Stats": true,
+                    "Text": true
+                },
+                "Video": {
+                    "Format": "other",
+                    "Resolution": [
+                        1920,
+                        1080
+                    ],
+                    "SourceType": "None"
+                }
+            }
+        },
+        "PokemonFRLG:StarterRng": {
+            "ADVANCES": 10000,
+            "EXTRA_BUTTON": "None",
+            "GO_HOME_WHEN_DONE": true,
+            "LANGUAGE": "eng",
+            "MAX_RESETS": 50,
+            "NOTIFICATIONS": {
+                "Enabled": true,
+                "m_table": [
+                    {
+                        "Enabled": true,
+                        "Ping": true,
+                        "RateLimitSeconds": 0,
+                        "Screenshot0": "jpg",
+                        "Tags": "Notifs, Showcase",
+                        "slug": "Shiny found"
+                    },
+                    {
+                        "Enabled": true,
+                        "Ping": false,
+                        "RateLimitSeconds": 3600,
+                        "Tags": "Notifs",
+                        "slug": "Status Update"
+                    },
+                    {
+                        "Enabled": true,
+                        "Ping": true,
+                        "RateLimitSeconds": 0,
+                        "Screenshot0": "jpg",
+                        "Tags": "Notifs",
+                        "slug": "Program Finished"
+                    }
+                ]
+            },
+            "PROFILE": 0,
+            "RNG_CALIBRATION": {
+                "advances_calibration": 0.0,
+                "csf_calibration": 0.0,
+                "seed_calibration": 0
+            },
+            "RNG_FILTERS": null,
+            "RNG_TARGET": "-",
+            "SEED": "70FE",
+            "SEED_BUTTON": "A",
+            "SEED_DELAY": 31338,
+            "SEED_LIST": "D000\n199A\n77A1\nAABC\n280C\n70FE\nB573\n02F2\n8084\nA533\nED1E",
+            "STARTER": "bulbasaur",
+            "SwitchSetup": {
+                "Audio": {
+                    "AudioVisualization": "FREQ_BARS",
+                    "InputDevice": "",
+                    "InputFile": "",
+                    "InputFormat": "(none)",
+                    "OutputDevice": "",
+                    "Volume": 1.0
+                },
+                "ConsoleType": "unknown",
+                "Controller": {
+                    "Interface": "Serial: PABotBase2",
+                    "Serial: PABotBase2": ""
+                },
+                "Overlay": {
+                    "Boxes": true,
+                    "Images": false,
+                    "Log": false,
+                    "Stats": true,
+                    "Text": true
+                },
+                "Video": {
+                    "Format": "other",
+                    "Resolution": [
+                        1920,
+                        1080
+                    ],
+                    "SourceType": "None"
+                }
+            },
+            "TAKE_VIDEO": true,
+            "m_calibration_displays": null,
+            "m_game_info": null,
+            "m_program_settings": null,
+            "m_target_settings": null
+        },
+        "ProgramCategory": "Fire Emblem",
+        "ProgramPanel": "Auto Farm"
+    }
+}

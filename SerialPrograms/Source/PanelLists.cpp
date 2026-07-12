@@ -26,6 +26,7 @@
 #include "PokemonLZA/PokemonLZA_Panels.h"
 #include "PokemonPokopia/PokemonPokopia_Panels.h"
 #include "ZeldaTotK/ZeldaTotK_Panels.h"
+#include "FireEmblem/FireEmblem_Panels.h"
 #include "PanelLists.h"
 
 //#include <iostream>
@@ -75,6 +76,7 @@ ProgramSelect::ProgramSelect(QWidget& parent, PanelHolder& holder)
     }
 
     add(std::make_unique<NintendoSwitch::ZeldaTotK::PanelListFactory>());
+    add(std::make_unique<NintendoSwitch::FireEmblem::PanelListFactory>());
 
     if (PreloadSettings::instance().DEVELOPER_MODE){
         add(std::make_unique<ML::PanelListFactory>());

@@ -21,6 +21,9 @@ build/
 *.txt.user
 
 # all other common C++ ignorables
+# Runtime logs
+*.log
+
 # Prerequisites
 *.d
 
