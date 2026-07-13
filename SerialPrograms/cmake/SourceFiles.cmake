@@ -803,6 +803,10 @@ file(GLOB LIBRARY_SOURCES
     Source/Controllers/StandardHid/StandardHid_Keyboard_PABotBase2.h
     Source/Controllers/StandardHid/StandardHid_Keyboard_SerialPABotBase.cpp
     Source/Controllers/StandardHid/StandardHid_Keyboard_SerialPABotBase.h
+    Source/FireEmblem/FireEmblem_Panels.cpp
+    Source/FireEmblem/FireEmblem_Panels.h
+    Source/FireEmblem/Programs/FireEmblem_AutoFarm.cpp
+    Source/FireEmblem/Programs/FireEmblem_AutoFarm.h
     Source/Integrations/DiscordIntegrationSettings.cpp
     Source/Integrations/DiscordIntegrationSettings.h
     Source/Integrations/DiscordIntegrationSettingsWidget.cpp

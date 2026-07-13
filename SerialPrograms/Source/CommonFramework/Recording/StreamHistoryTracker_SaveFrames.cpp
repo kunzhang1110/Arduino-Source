@@ -75,7 +75,11 @@ std::vector<uchar> compress_video_frame(const QVideoFrame& const_frame){
 
     // 2. Convert to QImage (Qt 6.8+ handles internal conversions efficiently)
     // For circular buffers, using a 3-channel RGB888 is common for OpenCV
-    QImage img = frame.toImage().convertToFormat(QImage::Format_RGB888);
+    QImage raw = frame.toImage();
+    if (!image_has_pixels(raw)){
+        return {};
+    }
+    QImage img = raw.convertToFormat(QImage::Format_RGB888);
 
     int target_width;
     const StreamHistoryOption& settings = GlobalSettings::instance().STREAM_HISTORY;

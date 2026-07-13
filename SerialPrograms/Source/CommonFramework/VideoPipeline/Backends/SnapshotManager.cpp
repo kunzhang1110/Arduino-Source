@@ -7,6 +7,7 @@
 #include "Common/Cpp/Concurrency/ReverseLockGuard.h"
 #include "Common/Cpp/Concurrency/AsyncTask.h"
 #include "CommonFramework/Tools/GlobalThreadPools.h"
+#include "VideoFrameQt.h"
 #include "SnapshotManager.h"
 
 //#include <iostream>
@@ -34,6 +35,15 @@ SnapshotManager::SnapshotManager(Logger& logger, QVideoFrameCache& cache)
 
 QImage SnapshotManager::frame_to_image(const QVideoFrame& frame){
     QImage image = frame.toImage();
+
+    //  Qt handed back an image with no pixel data. Drop the frame instead of
+    //  reading it. The caller will report no snapshot, which the video session
+    //  already handles by resetting the video.
+    if (!image_has_pixels(image)){
+        m_logger.log("QVideoFrame::toImage() returned no pixel data. Dropping frame.", COLOR_RED);
+        return QImage();
+    }
+
     QImage::Format format = image.format();
     if (format != QImage::Format_ARGB32 && format != QImage::Format_RGB32){
         image = image.convertToFormat(QImage::Format_ARGB32);

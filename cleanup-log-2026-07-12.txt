@@ -1,0 +1,15 @@
+Cleanup date: 2026-07-12
+Target: C:\Users\kunzh\Desktop\Arduino-Source-main
+Action: Move generated .log files to the Recycle Bin
+Reason: User-approved log cleanup
+Total: 9 files, 383118089 bytes
+
+C:\Users\kunzh\Desktop\Arduino-Source-main\build\Debug\SerialPrograms.log | 2121 bytes | generated runtime log
+C:\Users\kunzh\Desktop\Arduino-Source-main\build\Debug\Testing\Temporary\LastTest.log | 162 bytes | generated test log
+C:\Users\kunzh\Desktop\Arduino-Source-main\build\RelWithDebInfo\SerialPrograms.log | 173357511 bytes | generated runtime log
+C:\Users\kunzh\Desktop\Arduino-Source-main\build\RelWithDebInfo\Testing\Temporary\LastTest.log | 162 bytes | generated test log
+C:\Users\kunzh\Desktop\Arduino-Source-main\SerialPrograms-20260705-121559096928.log | 52434298 bytes | generated runtime log
+C:\Users\kunzh\Desktop\Arduino-Source-main\SerialPrograms-20260705-203753158566.log | 52440915 bytes | generated runtime log
+C:\Users\kunzh\Desktop\Arduino-Source-main\SerialPrograms-20260710-021746112859.log | 52432567 bytes | generated runtime log
+C:\Users\kunzh\Desktop\Arduino-Source-main\SerialPrograms-20260711-091311964499.log | 52429956 bytes | generated runtime log
+C:\Users\kunzh\Desktop\Arduino-Source-main\SerialPrograms.log | 20397 bytes | generated runtime log
