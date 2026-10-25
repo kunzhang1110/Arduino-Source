@@ -4,11 +4,19 @@
  *
  */
 
+#include <private/qvideoframeconverter_p.h>
 #include "Common/Cpp/Concurrency/ReverseLockGuard.h"
 #include "Common/Cpp/Concurrency/AsyncTask.h"
+#include "Common/Cpp/MemoryUtilization/MemoryUtilization.h"
 #include "CommonFramework/Tools/GlobalThreadPools.h"
 #include "VideoFrameQt.h"
 #include "SnapshotManager.h"
+
+//  Temporary. Periodically log what this class is holding on to, so that the
+//  next time the process runs away to tens of GB we can tell whether it is the
+//  pending conversions, the snapshot archive, or neither.
+//  Remove this and everything it guards once the leak is found.
+#define PA_DIAGNOSE_SNAPSHOT_MEMORY
 
 //#include <iostream>
 //using std::cout;
@@ -30,17 +38,75 @@ SnapshotManager::SnapshotManager(Logger& logger, QVideoFrameCache& cache)
     : m_logger(logger)
     , m_cache(cache)
     , m_stats_conversion("ConvertFrame", "ms", 1000, std::chrono::seconds(10))
+    , m_last_diagnostic(WallClock::min())
 {}
 
 
+void SnapshotManager::log_memory_diagnostics(){
+#ifdef PA_DIAGNOSE_SNAPSHOT_MEMORY
+    //  Must call under the lock.
+
+    WallClock now = current_time();
+    if (now < m_last_diagnostic + std::chrono::seconds(10)){
+        return;
+    }
+    m_last_diagnostic = now;
+
+    //  A pending conversion that never finishes stops cleanup() from reclaiming
+    //  everything queued behind it, and each one pins a QVideoFrame.
+    size_t unfinished = 0;
+    for (const auto& item : m_pending_conversions){
+        if (!item.second.is_finished()){
+            unfinished++;
+        }
+    }
+
+    //  An archived snapshot is only reclaimed once nothing else references it.
+    //  "pinned" counts the ones something else is still holding.
+    size_t pinned = 0;
+    uint64_t archive_bytes = 0;
+    for (const auto& item : m_converted_snapshot_archive){
+        const std::shared_ptr<const ImageRGB32>& frame = item.second.frame;
+        if (!frame){
+            continue;
+        }
+        if (frame.use_count() > 1){
+            pinned++;
+        }
+        archive_bytes += (uint64_t)frame->bytes_per_row() * frame->height();
+    }
+
+    MemoryUsage memory = process_memory_usage();
+
+    m_logger.log(
+        "SnapshotManager: pending = " + std::to_string(m_pending_conversions.size()) +
+        " (unfinished " + std::to_string(unfinished) + ")" +
+        ", archive = " + std::to_string(m_converted_snapshot_archive.size()) +
+        " (pinned " + std::to_string(pinned) +
+        ", " + std::to_string(archive_bytes >> 20) + " MB)" +
+        ", commit = " + std::to_string((uint64_t)memory.process_virtual_memory >> 20) + " MB",
+        COLOR_PURPLE
+    );
+#endif
+}
+
+
 QImage SnapshotManager::frame_to_image(const QVideoFrame& frame){
-    QImage image = frame.toImage();
+    //  Convert on the CPU instead of calling QVideoFrame::toImage().
+    //
+    //  toImage() converts on the GPU: every call renders the frame into a new
+    //  D3D11 texture on a per-thread device and reads it back. On this
+    //  machine's Intel GPU that path can drop into a degraded state where
+    //  conversions stall for ~550 ms and the process commit grows by hundreds
+    //  of MB per minute until it dies of std::bad_alloc. The CPU converters
+    //  cover every pixel format a capture card produces.
+    QImage image = qImageFromVideoFrame(frame, true);
 
     //  Qt handed back an image with no pixel data. Drop the frame instead of
     //  reading it. The caller will report no snapshot, which the video session
     //  already handles by resetting the video.
     if (!image_has_pixels(image)){
-        m_logger.log("QVideoFrame::toImage() returned no pixel data. Dropping frame.", COLOR_RED);
+        m_logger.log("Video frame conversion returned no pixel data. Dropping frame.", COLOR_RED);
         return QImage();
     }
 
@@ -146,6 +212,8 @@ SnapshotManager::ObjectsToGC SnapshotManager::cleanup(){
     //  Must call under the lock!
 
     //  Grab and return all objects that are ready to be garbage collected.
+
+    log_memory_diagnostics();
 
     ObjectsToGC ret;
 

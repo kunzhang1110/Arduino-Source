@@ -17,6 +17,7 @@
 // #include <QMediaRecorder>
 // #include <QMediaCaptureSession>
 // #include <QScopeGuard>
+#include <private/qvideoframeconverter_p.h>
 #include "Common/Cpp/Exceptions.h"
 #include "Common/Cpp/Logging/AbstractLogger.h"
 #include "Common/Cpp/Concurrency/SpinLock.h"
@@ -75,7 +76,9 @@ std::vector<uchar> compress_video_frame(const QVideoFrame& const_frame){
 
     // 2. Convert to QImage (Qt 6.8+ handles internal conversions efficiently)
     // For circular buffers, using a 3-channel RGB888 is common for OpenCV
-    QImage raw = frame.toImage();
+    //  Convert on the CPU. See SnapshotManager::frame_to_image() for why
+    //  QVideoFrame::toImage() is avoided.
+    QImage raw = qImageFromVideoFrame(frame, true);
     if (!image_has_pixels(raw)){
         return {};
     }

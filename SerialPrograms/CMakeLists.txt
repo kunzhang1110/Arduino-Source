@@ -189,6 +189,8 @@ endif()
 function(apply_common_target_properties target_name)
     set_target_properties(${target_name} PROPERTIES LINKER_LANGUAGE CXX)
     target_link_libraries(${target_name} PRIVATE Qt${QT_MAJOR}::Widgets Qt${QT_MAJOR}::SerialPort Qt${QT_MAJOR}::Multimedia Qt${QT_MAJOR}::MultimediaWidgets)
+    #  For qImageFromVideoFrame(), to convert video frames on the CPU.
+    target_link_libraries(${target_name} PRIVATE Qt${QT_MAJOR}::MultimediaPrivate)
     target_link_libraries(${target_name} PRIVATE Threads::Threads)
 
     #add defines

@@ -45,6 +45,9 @@ private:
     };
     ObjectsToGC cleanup();
 
+    //  Temporary. Remove once the memory growth is tracked down.
+    void log_memory_diagnostics();
+
 private:
     Logger& m_logger;
     QVideoFrameCache& m_cache;
@@ -63,6 +66,9 @@ private:
 
     SpinLock m_stats_lock;
     PeriodicStatsReporterI32 m_stats_conversion;
+
+    //  Temporary. Remove once the memory growth is tracked down.
+    WallClock m_last_diagnostic;
 };
 
 
